@@ -66,8 +66,58 @@ main {
     height: 52rem;
 }
 .glowne_okno {
-    background-color: green;
-    width: 70%;
+    background-color: purple;
+    width: 89%;
+    height: 40rem;
+    margin-top: 2rem;
+    margin-right: auto;
+    margin-left: auto;
+}
+.uzytkownik {
+    background-color: aqua;
+    margin-bottom: auto;
+    margin-right: auto;
+    margin-left: auto;
+    width: 35%;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    height: 7rem;
+    border-radius: 15px;
+}
+.rozmowa1 {
+    height: 36rem;
+    background-color:fuchsia;
+    overflow-y: auto;
+}
+.rozmowa2 > input {
+    width:85%;
+    height: 3rem;
+    margin-left: 1rem;
+    margin-right:0.5rem;
+    text-align: left;
+}
+.rozmowa2 > button {
+    width: 10%;
+    height: 3rem;
+    margin-right: 1rem;
+    margin-left:0.5;
+}
+.wiadomosc1{
+    background-color: #eee;
+    width: 50%;
+    margin-left:2rem;
+    padding-left:1rem;
+    border-radius: 5px;
+}
+.wiadomosc2 {
+    background-color: #eee;
+    width: 50%;
+    text-align: right;
+    margin-left: auto;
+    margin-right:2rem;
+    padding-right:1rem;
+    border-radius: 5px;
 }
 
 .kontakty {
@@ -84,6 +134,7 @@ main {
     letter-spacing: 1rem;
     font-weight: bold;
     font-size: 20px;
+    height: 3rem;
 }
 .znajomi_2 {
     background-color: aquamarine;

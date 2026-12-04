@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './index.css'
-import { supabase } from './lib/supabaseClient'
+import { supabase } from './lib/supabaseClient.js'
 
 
 export default function MyApp() {
@@ -94,14 +94,33 @@ export default function MyApp() {
               </section>
             </section>
             <section className='czat'>
-              <section className='Glowne_okno'>
-                s
+              <section className='uzytkownik'>
+                  {users.map((user) => (
+                    <section className='uzytkownik_2' key={user.id}>
+                      <h2>Witaj {user.Username}!</h2>
+                    </section>
+                    
+                  ))}
+                  <button onClick={logout} disabled={loading }>{loading?"Chwileczkę . . . ": "WYLOGUJ"}</button>
+                </section>
+              <section className='glowne_okno'>
+                <section className='rozmowa1'>
+                  <section className='wiadomosc1'>
+                    <p>Wiadomosc1</p>
+                  </section>
+                  <section className='wiadomosc2'>
+                    <p>Wiadomosc2</p>
+                  </section>
+                </section>
+                <section className='rozmowa2'>
+                  <input type='text'></input>
+                  <button>WYŚLIJ</button>
+                </section>
               </section>
             </section>
           </section>
           
         </main>
-        <button onClick={logout} disabled={loading }>{loading?"Chwileczkę . . . ": "WYLOGUJ"}</button>
       </>
     )
   }
@@ -126,7 +145,7 @@ export default function MyApp() {
   const signUp = async()=> {
     setError("");
     setLoading(true);
-    const {data, error} = await supabase.auth.signUp({email, password});
+    const {data, error} = await supabase.auth.signUp({email, password, options: {data: {username}}});
     setLoading(false);
 
     if (error) return setError(error.message);
@@ -190,29 +209,6 @@ export default function MyApp() {
     }
     fetchUsers();
 
-   const insertData = async () => {
-      const {data: {user}} = await supabase.auth.getUser()
-      if(!user) {
-        console.log("No user signed in")
-        return
-    }
-    const {data, error} = await supabase
-      .from('Users')
-      .insert({Username: username, Email: email, id_user_checker: user.id})
-      .eq('id_user_checker', user.id)
-      
-      if (error) {
-        console.log('Error inserting user:', error)
-      } else {
-        console.log('User inserted successfully:', data)
-}
-      setUsername("");
-      setEmail("");
-  }
-  if (!username === "" || !email === "") {
-  insertData();
-  }
-  
 
   const fetchFriend_requests = async () => {
       const {data: {user}} = await supabase.auth.getUser()

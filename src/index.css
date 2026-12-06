@@ -18,7 +18,7 @@ main {
     background-color:sienna;
     width: 20%;
     height: 27rem;
-    padding-bottom: 4rem;
+    padding-bottom: 5.8rem;
 }
 .Menu_rej > h1 {
     padding-top: 1.5rem;
@@ -29,7 +29,7 @@ main {
     background-color: aqua;
     width: 20%;
     height: 27rem;
-    padding-bottom: 4rem;
+    padding-bottom: 5.8rem;
 }
 .Menu_log > h1 {
     padding-top: 1.5rem;
@@ -65,25 +65,72 @@ main {
     margin-left: auto;
     height: 52rem;
 }
+.kanaly {
+    background-color: purple;
+    height: 40rem;
+    width: 15%;
+    margin-left: auto;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+.kanaly > h1 {
+    letter-spacing: 0.5rem;
+    font-weight: bold;
+    font-size: 20px;
+    height: 3rem;
+    background-color: pink;
+}
+.kanaly_2 {
+    background-color: aqua;
+    height: 33rem;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1rem;
+    text-align: center;
+    overflow-y: auto;
+}
 .glowne_okno {
     background-color: purple;
-    width: 89%;
+    width: 75%;
     height: 40rem;
     margin-top: 2rem;
-    margin-right: auto;
+    margin-right: 2rem;
     margin-left: auto;
+
 }
 .uzytkownik {
     background-color: aqua;
-    margin-bottom: auto;
-    margin-right: auto;
     margin-left: auto;
     width: 35%;
     text-align: center;
     font-weight: bold;
-    font-size: 20px;
     height: 7rem;
     border-radius: 15px;
+}
+.uzytkownik_2 > h2 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.stworzenie_chatu {
+    background-color: aqua;
+    margin-right: auto;
+    width: 35%;
+    text-align: center;
+    font-weight: bold;
+    height: 7rem;
+    border-radius: 15px;
+}
+.stworzenie_chatu > h2 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem; 
+}
+.stworzenie_chatu_2 > p{
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    overflow-y: auto;
+    height: 2rem;
 }
 .rozmowa1 {
     height: 36rem;
@@ -91,7 +138,7 @@ main {
     overflow-y: auto;
 }
 .rozmowa2 > input {
-    width:85%;
+    width:80%;
     height: 3rem;
     margin-left: 1rem;
     margin-right:0.5rem;

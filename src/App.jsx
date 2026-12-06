@@ -94,27 +94,48 @@ export default function MyApp() {
               </section>
             </section>
             <section className='czat'>
-              <section className='uzytkownik'>
-                  {users.map((user) => (
-                    <section className='uzytkownik_2' key={user.id}>
-                      <h2>Witaj {user.Username}!</h2>
+              <section style={{ display: 'flex', width: '90%', marginLeft: 'auto', marginRight: 'auto'}}>
+                <section className='stworzenie_chatu'>
+                    <h2>STWÓRZ CZAT</h2>
+                    <input type='text'></input>
+                    <button>DODAJ</button>
+                    <button>STWÓRZ</button>
+                    <section className='stworzenie_chatu_2'>
+                      <p>Osoby dod.: </p>
                     </section>
-                    
-                  ))}
-                  <button onClick={logout} disabled={loading }>{loading?"Chwileczkę . . . ": "WYLOGUJ"}</button>
                 </section>
-              <section className='glowne_okno'>
-                <section className='rozmowa1'>
-                  <section className='wiadomosc1'>
-                    <p>Wiadomosc1</p>
-                  </section>
-                  <section className='wiadomosc2'>
-                    <p>Wiadomosc2</p>
+                <section className='uzytkownik'>
+                    {users.map((user) => (
+                      <section className='uzytkownik_2' key={user.id}>
+                        <h2>Witaj {user.Username}!</h2>
+                      </section>
+
+                    ))}
+                    <button onClick={logout} disabled={loading }>{loading?"Chwileczkę . . . ": "WYLOGUJ"}</button>
                   </section>
                 </section>
-                <section className='rozmowa2'>
-                  <input type='text'></input>
-                  <button>WYŚLIJ</button>
+              <section style={{ display: 'flex', width: '100%'}}>
+              <section className='kanaly'>
+                <h1>KANAŁY</h1>
+                <section className='kanaly_2'>
+                  {/* Tu kanaly*/}s
+                </section>
+              </section>
+                <section className='glowne_okno'>
+                  <section className='rozmowa1'>
+                    <section className='wiadomosc1'>
+                      <h3>Jajek1</h3>
+                      <p>Wiadomosc1</p>
+                    </section>
+                    <section className='wiadomosc2'>
+                      <h3>Jajek2</h3>
+                      <p>Wiadomosc2</p>
+                    </section>
+                  </section>
+                  <section className='rozmowa2'>
+                    <input type='text'></input>
+                    <button>WYŚLIJ</button>
+                  </section>
                 </section>
               </section>
             </section>

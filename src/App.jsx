@@ -176,6 +176,8 @@ export default function MyApp() {
   const addfriend = async()=> {
     setError("");
     setLoading(true);
+    const {data: data2, error: error2} = await supabase.rpc('find_user', { checking: sent_friend_request })
+    if (data2 == true) {
     const {data, error} = await supabase
     .from('Friend_requests')
     .insert({Username: username2,To: sent_friend_request ,Status: "pending", id_user_checker: user.id})
@@ -184,9 +186,12 @@ export default function MyApp() {
     setLoading(false);
     if (error) return setError(error.message);
     if (data) {console.log('Friend request sent successfully:', data);}
-
+    }
+    if (error2) {
+      console.log(error2);
   }
-
+}
+  
   useEffect(()=> {
     const fetchUsers = async () => {
       const {data: {user}} = await supabase.auth.getUser()

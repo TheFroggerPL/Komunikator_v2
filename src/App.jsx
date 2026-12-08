@@ -94,15 +94,24 @@ export default function MyApp() {
               </section>
             </section>
             <section className='czat'>
-              <section style={{ display: 'flex', width: '90%', marginLeft: 'auto', marginRight: 'auto'}}>
+              <section style={{ display: 'flex', width: '90%', marginLeft: 'auto', marginRight: 'auto', paddingTop: '1rem'}}>
                 <section className='stworzenie_chatu'>
-                    <h2>STWÓRZ CZAT</h2>
-                    <input type='text'></input>
-                    <button>DODAJ</button>
-                    <button>STWÓRZ</button>
-                    <section className='stworzenie_chatu_2'>
+                    <h2>DODAJ USERS</h2>
+                    <input type='text' value={add_users} onChange={e => setAdd_users(e.target.value)}></input>
+                    <button onClick={addUsers} disabled={!add_users}>DODAJ</button>
+                    <button onClick={createChat}>STWÓRZ</button>
+                    <section className='stworzenie_chatu_2' style={{ display: 'flex'}}>
                       <p>Osoby dod.: </p>
+                      {user_array.map((user) => (
+                        <section className='stworzenie_chatu_2-1' key={user}>
+                          <p>{user}</p>
+                        </section>
+                      ))}
                     </section>
+                </section>
+                <section className='stworzenie_chatu_3'>
+                    <h2>NAZWA CZATU</h2>
+                    <input type='text' value={chat} onChange={e => setChat(e.target.value)}></input>
                 </section>
                 <section className='uzytkownik'>
                     {users.map((user) => (
@@ -118,23 +127,25 @@ export default function MyApp() {
               <section className='kanaly'>
                 <h1>KANAŁY</h1>
                 <section className='kanaly_2'>
-                  {/* Tu kanaly*/}s
+                    {chats.map((chatts) => (
+                      <section className='kanaly_2-1' key={chatts.id} onClick={() => setCurrentChat(chatts.id)}>
+                        <p>{chatts.name}</p>
+                      </section>
+                    ))}
                 </section>
               </section>
                 <section className='glowne_okno'>
                   <section className='rozmowa1'>
-                    <section className='wiadomosc1'>
-                      <h3>Jajek1</h3>
-                      <p>Wiadomosc1</p>
-                    </section>
-                    <section className='wiadomosc2'>
-                      <h3>Jajek2</h3>
-                      <p>Wiadomosc2</p>
-                    </section>
+                    {messages.map((message) => (
+                      <section className={message.who_sent === user.id ? 'wiadomosc1' : 'wiadomosc2'} key={message.id}>
+                        <h3>{message.sender_name}</h3>
+                        <p>{message.message}</p>
+                      </section>
+                    ))}
                   </section>
                   <section className='rozmowa2'>
-                    <input type='text'></input>
-                    <button>WYŚLIJ</button>
+                    <input type='text' value={newMessage} onChange={(e) => setNewMessage(e.target.value)}></input>
+                    <button onClick={sendMessage}>WYŚLIJ</button>
                   </section>
                 </section>
               </section>
@@ -151,7 +162,7 @@ export default function MyApp() {
     loguj: Logowanie,
     rejestruj: Rejestracja
   }
-
+ 
   const [username, setUsername] = useState("");
   const [username2, setUsername2] = useState("");
   const [password, setPassword] = useState("");
@@ -162,6 +173,39 @@ export default function MyApp() {
   const [users, setUsers] = useState([]);
   const [friend_request, setFriend_request] = useState([]);
   const [sent_friend_request, setSent_friend_request] = useState("");
+  const [add_users, setAdd_users] = useState("");
+  const [user_array, setUser_array] = useState([]);
+  const [chat, setChat] = useState("");
+  const [chats, setChats] = useState([]);
+  const [currentChat, setCurrentChat] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState("");
+
+  console.log("Current chat ID:", currentChat);
+
+  useEffect(() => {
+    if (currentChat === null) {
+      setMessages([]);
+      return;
+    }
+    let ignore = false
+    const load = async () => {
+      const {data, error} = await supabase
+      .from('Messages')
+      .select('*')
+      .order('created_at', { ascending: true })
+      .eq('id_Chats', currentChat)
+      if (error) {console.log("Error", error); return;}
+      if (ignore === false) {
+        setMessages(data)
+      }
+    }
+    load()
+    return () => {
+      ignore = true
+    }
+  }, [currentChat])
+
 
   const signUp = async()=> {
     setError("");
@@ -212,8 +256,81 @@ export default function MyApp() {
       console.log(error2);
   }
 }
-  
+  const addUsers = async()=> {
+    setError("");
+    setLoading(true);
+    const {data, error} = await supabase.rpc('find_user', { checking: add_users })
+    if (error) return setError(error.message);
+    if (data == true) {
+      setUser_array([...user_array, add_users]);
+      setAdd_users("");
+  }
+    if (data == false) {
+      console.log("Nie ma takiego użytkownika");
+  }
+    setLoading(false);
+}
+  const createChat = async()=> {
+    setError("");
+    setLoading(true);
+    const {data, error} = await supabase.rpc('creating_chat', { chat_name: chat, usernames: user_array })
+    setLoading(false);
+    if (error) return setError(error.message);
+    if (data) 
+      { 
+      console.log('Chat created successfully:');
+    }
+    setUser_array([]);
+  }
+
+  const sendMessage = async () => {
+    if (!newMessage.trim() || !currentChat) return;
+    if (!username2){
+        console.log("Username not found");
+        return;
+      }
+    const { data, error } = await supabase
+      
+      .from('Messages')
+      .insert({
+        id_Chats: currentChat,
+        who_sent: user.id,
+        message: newMessage,
+        sender_name: username2
+      })
+      .select('*');
+
+    if (error) {
+      console.error('Error sending message:', error);
+    } else {
+      setNewMessage('');
+      setMessages(prevMessages => [...prevMessages, data[0]]);
+    }
+  };
+
+
+    
+
+
+  const fetchChats = async () => {
+      const {data: {user}} = await supabase.auth.getUser()
+      if(!user) {
+          console.log("No user signed in")
+          return
+      }
+      const {data, error} = await supabase
+      .from('Chats')
+      .select('*')
+      if (error) {
+        console.log('Error fetching chats:', error)
+      } else {
+        setChats(data)
+      }
+    };
+
   useEffect(()=> {
+
+    
     const fetchUsers = async () => {
       const {data: {user}} = await supabase.auth.getUser()
         if(!user) {
@@ -232,6 +349,7 @@ export default function MyApp() {
         setUsername2(data[0].Username)
         setUsers(data)
       }
+      fetchChats();
     }
     fetchUsers();
 
@@ -255,6 +373,7 @@ export default function MyApp() {
     }
     fetchFriend_requests();
 
+
     const init = async ()=> {
       const {data: {session}} = await supabase.auth.getSession();
       setUser(session?.user ?? null);
@@ -275,5 +394,4 @@ export default function MyApp() {
     </>
   );
 
-{/*Brochacho można typ array do tabelki w bazie danych O_O*/}
 }

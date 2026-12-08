@@ -91,6 +91,30 @@ main {
     text-align: center;
     overflow-y: auto;
 }
+.kanaly_2-1 {
+    background-color: blueviolet;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0.5rem;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    width: 90%;
+    max-width: 90%;
+    cursor:pointer;
+}
+kanaly_2-1_chosen {
+    background-color: blueviolet;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0.5rem;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    width: 95%;
+    max-width: 95%;
+    cursor:pointer;
+}
 .glowne_okno {
     background-color: purple;
     width: 75%;
@@ -103,7 +127,7 @@ main {
 .uzytkownik {
     background-color: aqua;
     margin-left: auto;
-    width: 35%;
+    width: 30%;
     text-align: center;
     font-weight: bold;
     height: 7rem;
@@ -127,10 +151,24 @@ main {
     margin-bottom: 0.5rem; 
 }
 .stworzenie_chatu_2 > p{
+    margin-left: 0.5rem;
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
     overflow-y: auto;
     height: 2rem;
+}
+.stworzenie_chatu_3 {
+    background-color: aqua;
+    margin-right: auto;
+    width: 30%;
+    text-align: center;
+    font-weight: bold;
+    height: 7rem;
+    border-radius: 15px;
+}
+.stworzenie_chatu_3 > h2 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem; 
 }
 .rozmowa1 {
     height: 36rem;

@@ -140,7 +140,7 @@ export default function MyApp() {
                     {messages.map((message) => (
                       <section className={message.who_sent === user.id ? 'wiadomosc1' : 'wiadomosc2'} key={message.id}>
                         <h3>{message.sender_name}</h3>
-                        <p>{decrypt(message.message, 10)}</p>
+                        <p>{decrypt(message.message, 5)}</p>
                       </section>
                     ))}
                   </section>
@@ -295,7 +295,7 @@ export default function MyApp() {
       .insert({
         id_Chats: currentChat,
         who_sent: user.id,
-        message: encrypt(newMessage, 10),
+        message: encrypt(newMessage, 5),
         sender_name: username2
       })
       .select('*');
